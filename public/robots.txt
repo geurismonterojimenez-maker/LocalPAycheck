@@ -1,0 +1,10 @@
+# Robots.txt file for LocalPaycheck.com
+# Designed to maximize crawling efficiency for programmatic state and educational directories.
+
+User-agent: *
+Allow: /
+
+# Prevent indexing of intermediate state parameters if any
+Disallow: /?*
+
+Sitemap: https://localpaycheck.com/sitemap.xml
