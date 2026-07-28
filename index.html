@@ -3,6 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="ge8kmXUzuXQPnEhCIF6iVjkVPf8zIGkTxlP3oIjegfQ" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X42MMEY24"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7X42MMEY24');
+    </script>
+    <script>
+      (() => {
+        let loaded = false;
+        const loadAds = () => {
+          if (loaded) return;
+          loaded = true;
+          ['scroll', 'pointerdown', 'keydown'].forEach((event) =>
+            window.removeEventListener(event, loadAds)
+          );
+          const script = document.createElement('script');
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6144599865368963';
+          document.head.appendChild(script);
+        };
+        ['scroll', 'pointerdown', 'keydown'].forEach((event) =>
+          window.addEventListener(event, loadAds, { passive: true, once: true })
+        );
+        window.setTimeout(loadAds, 4500);
+      })();
+    </script>
     <meta name="description" content="Estimate your take-home pay after federal, state, and payroll taxes in seconds with LocalPaycheck.com. Fast, clean, and exact state-specific wage calculators." />
     <title>LocalPaycheck.com | Free Paycheck Calculator by State</title>
   </head>

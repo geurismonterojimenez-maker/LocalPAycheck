@@ -5,6 +5,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Consolidate the hostname before routing so Google sees one origin.
+  RewriteCond %{HTTP_HOST} ^www\.localpaycheck\.com$ [NC]
+  RewriteRule ^ https://localpaycheck.com%{REQUEST_URI} [R=301,L,NE]
+
   # Serve existing files and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -16,9 +20,12 @@
   RewriteRule ^sitemap\.xml$ - [L]
   RewriteRule ^favicon\.ico$ - [L]
 
-  # Fallback all other virtual paths to React's main index file
-  RewriteRule . /index.html [L]
+  # Every indexable route is generated as a real directory at build time.
+  # Unknown URLs must be genuine 404s instead of indexable copies of the home page.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # Safe context-aware compression for text layouts and script sources
 <IfModule mod_deflate.c>
